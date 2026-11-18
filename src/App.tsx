@@ -264,7 +264,7 @@ function Navbar({
               onFocus={() => setShowSugg(true)}
             />
             {search && (
-              <button onClick={() => setSearch("")} style={{ color: "var(--text-3)", flexShrink: 0 }}><Icon.X /></button>
+              <button aria-label="Clear search" onClick={() => setSearch("")} style={{ color: "var(--text-3)", flexShrink: 0 }}><Icon.X /></button>
             )}
           </div>
           {showSugg && (
@@ -497,7 +497,7 @@ function RestCard({ r, onFav, faved, onAdd }: {
     <div className="rest-card">
       <div className="card-img-wrap" style={{ height: 200 }}>
         <img src={r.img} alt={r.name} className="card-img" />
-        <button className={`card-fav ${faved ? "faved" : ""}`} onClick={(e) => { e.stopPropagation(); onFav(); }}>
+        <button aria-label={`Favourite ${r.name}`} aria-pressed={faved} className={`card-fav ${faved ? "faved" : ""}`} onClick={(e) => { e.stopPropagation(); onFav(); }}>
           <Icon.Heart filled={faved} />
         </button>
         {r.promo && (
@@ -561,10 +561,10 @@ function PopularRestaurants({ restaurants, favs, onFav, onAdd }: {
             <h2 className="font-display font-bold text-2xl md:text-3xl" style={{ color: "var(--text)" }}>Popular Restaurants</h2>
           </div>
           <div className="flex items-center gap-2">
-            <button className="scroll-arrow" onClick={() => scroll(-1)}>
+            <button aria-label="Scroll restaurants left" className="scroll-arrow" onClick={() => scroll(-1)}>
               <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <button className="scroll-arrow" onClick={() => scroll(1)}>
+            <button aria-label="Scroll restaurants right" className="scroll-arrow" onClick={() => scroll(1)}>
               <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
             </button>
             <button className="btn btn-outline hidden sm:flex" style={{ fontSize: "0.8rem", padding: "0.5rem 1.1rem" }}>View All</button>
